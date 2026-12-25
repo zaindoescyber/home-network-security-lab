@@ -1,0 +1,15 @@
+# Virtual machine files (large, and never needed here)
+*.vdi
+*.vmdk
+*.ova
+*.vbox
+
+# Raw captures and wordlists
+*.pcap
+*.pcapng
+passwords.txt
+
+# Word and OS temporary files
+~$*
+.DS_Store
+Thumbs.db
