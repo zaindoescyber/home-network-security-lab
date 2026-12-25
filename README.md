@@ -1,19 +1,21 @@
 # Home Network Security Lab
 
-A small penetration testing lab I built on my own laptop, using Kali Linux to attack Metasploitable 2 on an isolated virtual network. For each attack I cover how it works, how to fix it, and how a defender could spot it.
+I built a local virtual lab with Kali Linux as the attacking machine and Metasploitable 2 as the intentionally vulnerable target to get hands-on practice with concepts I studied for CompTIA Security+. For each attack I cover how it works, how to fix it, and how a defender could spot it.
 
-I first ran these exercises while studying for CompTIA Security+, then re-ran and documented them in December 2026.
+I first ran these exercises while studying for the exam, then re-ran and documented them in December 2026.
 
-> **Safety:** everything here ran on virtual machines I own, on a host-only network with no internet access. Metasploitable is vulnerable on purpose, so never put it on a real network. Only test systems you own or have permission to test.
+**[Read the full report (PDF)](home-network-security-lab-report.pdf)**
+
+> **Safety:** all testing was done strictly on my own hardware, on a host-only network with no internet access, using VM images from official sources. Metasploitable is vulnerable on purpose, so never put it on a real network. Only test systems you own or have permission to test.
 
 ## Results
 
 | Attack | Tool | What happened | Main fix |
 |---|---|---|---|
-| Service scan | Nmap | Found 23 open ports and their software versions | Close services that aren't needed |
-| Telnet sniffing | Wireshark | Read a login and password in plain text | Replace Telnet with SSH |
+| Service scan | Nmap | Found 23 open ports and the software running on them | Close services that aren't needed |
+| Telnet sniffing | Wireshark | Read the login password in plain text | Replace Telnet with SSH |
 | SQL injection | Browser, DVWA | Dumped every username and password hash | Parameterised queries |
-| FTP brute force | Hydra | Found a valid login in 4 seconds | Account lockout, strong passwords |
+| FTP brute force | Hydra | Found the password in 4 seconds with a six-word list | Account lockout and strong passwords |
 
 ## Lab setup
 
